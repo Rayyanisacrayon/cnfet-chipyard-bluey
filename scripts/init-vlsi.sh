@@ -12,13 +12,12 @@ fi
 
 # Initialize HAMMER CAD-plugins
 if [[ $1 != *openroad* ]] && [[ $2 != *openroad* ]]; then
-    git submodule update --init --recursive vlsi/hammer-mentor-plugins
     pip install -e vlsi/hammer-mentor-plugins
 fi
 
 # Initialize HAMMER tech plugin
 # And add tech plugin to conda dependencies
 if [[ $1 != *asap7* ]] && [[ $1 != *sky130* ]]; then
-    git submodule update --init --recursive vlsi/hammer-$1-plugin
-    pip install -e vlsi/hammer-$1-plugin
+    git submodule update --init --recursive vlsi/hammer-$1-plugins
+    pip install -e vlsi/hammer-$1-plugins
 fi
